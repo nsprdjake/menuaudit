@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>MenuAudit — Free Restaurant Menu Audit · Score Your Menu in 60 Seconds</title>
+<meta name="description" content="Free 12-point restaurant menu audit. Score your menu against design and pricing-psychology principles and find the 3 fixes that grow check averages." />
+<meta name="theme-color" content="#0c0a1a" />
+<meta property="og:title" content="MenuAudit — Score Your Restaurant Menu in 60 Seconds" />
+<meta property="og:description" content="A free 12-point self-audit. Find what your menu is leaving on the table." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://menuaudit.nsprd.com" />
+<style>
+  :root {
+    --bg: #0c0a1a;
+    --bg2: #14112a;
+    --panel: #1a1633;
+    --panel2: #221c41;
+    --line: #2b2350;
+    --ink: #f5f1e8;
+    --ink2: #b9b2cf;
+    --muted: #7d77a0;
+    --accent: #ff5a5a;       /* restaurant red */
+    --accent2: #ffb347;      /* warm amber */
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --link: #ffd76b;
+    --shadow: 0 18px 40px -20px rgba(0,0,0,.6);
+    --radius: 14px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 600px at 10% -10%, rgba(255,90,90,.10), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(255,179,71,.10), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 80px; }
+
+  /* Header */
+  header.site {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 4px 24px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em;
+  }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center; color: #14112a; font-size: 18px;
+    box-shadow: 0 8px 18px -8px rgba(255,90,90,.6);
+  }
+  .brand-name { font-size: 18px; }
+  .brand-name span { color: var(--accent2); }
+  .by { font-size: 12px; color: var(--muted); }
+  .by a { color: var(--ink2); }
+
+  /* Hero */
+  .hero { padding: 8px 4px 24px; }
+  h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.1; margin: 6px 0 12px; letter-spacing: -.02em;
+  }
+  h1 .grad {
+    background: linear-gradient(120deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    color: var(--ink2); font-size: 17px; max-width: 60ch;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; }
+  .badge {
+    font-size: 12px; padding: 5px 10px; border-radius: 100px;
+    background: var(--panel); color: var(--ink2); border: 1px solid var(--line);
+  }
+
+  /* Card */
+  .card {
+    background: linear-gradient(180deg, var(--panel), var(--panel2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 20px;
+    margin: 16px 0;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.01em; }
+  .card p.lead { margin: 0 0 14px; color: var(--ink2); }
+
+  /* Progress */
+  .progress-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--muted); margin: 0 0 8px;
+  }
+  .progress {
+    height: 6px; background: var(--bg2); border-radius: 100px; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width .35s ease;
+  }
+
+  /* Question */
+  .q-cat { font-size: 12px; color: var(--accent2); letter-spacing: .12em; text-transform: uppercase; }
+  .q-text { font-size: 19px; line-height: 1.35; margin: 6px 0 4px; letter-spacing: -.01em; }
+  .q-help { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .08s ease, border-color .15s ease, background .15s ease;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+  .opt:hover { border-color: var(--accent2); background: #1b1736; }
+  .opt:active { transform: scale(.99); }
+  .opt .dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--line); flex: 0 0 auto;
+    display: grid; place-items: center;
+  }
+  .opt .dot::after { content: ""; display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .opt.selected { border-color: var(--accent); background: #221636; }
+  .opt.selected .dot { border-color: var(--accent); }
+  .opt.selected .dot::after { display: block; }
+
+  /* Nav */
+  .nav {
+    display: flex; gap: 10px; margin-top: 18px;
+  }
+  .btn {
+    appearance: none; border: 1px solid var(--line);
+    background: var(--bg2); color: var(--ink);
+    padding: 12px 18px; border-radius: var(--radius-sm);
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: inherit;
+    transition: transform .08s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { border-color: var(--accent2); }
+  .btn:active { transform: scale(.99); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #14112a; border: none;
+  }
+  .btn.ghost { background: transparent; }
+  .btn[disabled] { opacity: .4; cursor: not-allowed; }
+  .nav .spacer { flex: 1; }
+
+  /* Start screen */
+  .start-list { display: grid; gap: 8px; margin: 4px 0 18px; }
+  .start-list li {
+    list-style: none; padding: 10px 14px;
+    background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    color: var(--ink2); font-size: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .start-list li::before {
+    content: "✓"; color: var(--good); font-weight: 700;
+  }
+  .upload {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg2); border: 1px dashed var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--ink2); font-size: 13px;
+    margin: 0 0 12px;
+  }
+  .upload input { display: none; }
+  .upload label { color: var(--link); cursor: pointer; text-decoration: underline; }
+  .upload-preview { display: none; max-height: 160px; border-radius: 10px; border: 1px solid var(--line); margin-top: 10px; }
+  .upload-preview.show { display: block; }
+
+  /* Result */
+  .score-hero {
+    display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center;
+    margin-bottom: 4px;
+  }
+  .score-ring {
+    --pct: 0;
+    width: 120px; height: 120px; border-radius: 50%;
+    background:
+      conic-gradient(var(--ring) calc(var(--pct) * 1%), #2b2350 0);
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .score-ring::after {
+    content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--panel);
+  }
+  .score-ring > div { position: relative; text-align: center; }
+  .score-ring .num { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .score-ring .out { font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .grade-block .grade {
+    font-size: 13px; letter-spacing: .12em; color: var(--accent2); text-transform: uppercase;
+  }
+  .grade-block .diag {
+    font-size: 24px; font-weight: 800; margin: 4px 0 6px; letter-spacing: -.01em;
+  }
+  .grade-block .copy { color: var(--ink2); font-size: 14px; margin: 0; }
+
+  .cat-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 18px 0 6px; }
+  @media (min-width: 560px) { .cat-grid { grid-template-columns: 1fr 1fr; } }
+  .cat {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px; background: var(--bg2);
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+  }
+  .cat-bar {
+    flex: 1; height: 6px; background: #0f0c20; border-radius: 100px; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .cat-bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width .5s ease; }
+  .cat-name { font-size: 13px; min-width: 130px; color: var(--ink2); }
+  .cat-num { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+
+  .fixes { display: grid; gap: 10px; margin: 6px 0 0; }
+  .fix {
+    display: flex; gap: 12px;
+    padding: 14px 16px; background: var(--bg2);
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+  }
+  .fix .rank {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #14112a; font-weight: 800; display: grid; place-items: center;
+    flex: 0 0 auto; font-size: 13px;
+  }
+  .fix h4 { margin: 0 0 4px; font-size: 15px; letter-spacing: -.01em; }
+  .fix p { margin: 0; color: var(--ink2); font-size: 13.5px; }
+
+  /* CTA */
+  .cta-card {
+    background:
+      radial-gradient(700px 300px at 0% 0%, rgba(255,90,90,.18), transparent 60%),
+      radial-gradient(700px 300px at 100% 100%, rgba(255,179,71,.16), transparent 60%),
+      linear-gradient(180deg, var(--panel), var(--panel2));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin: 16px 0;
+  }
+  .cta-card h3 { margin: 0 0 6px; font-size: 20px; letter-spacing: -.01em; }
+  .cta-card p { margin: 0 0 14px; color: var(--ink2); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Footer */
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 28px 12px 4px; }
+  footer a { color: var(--ink2); }
+
+  /* Helper screens */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Share */
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    font-size: 13px; padding: 8px 12px; border-radius: 100px;
+    background: var(--bg2); border: 1px solid var(--line); color: var(--ink);
+    cursor: pointer; font-family: inherit;
+  }
+  .chip:hover { border-color: var(--accent2); }
+
+  /* Print friendliness for the audit summary */
+  @media print {
+    body { background: white; color: black; }
+    .nav, .cta-card, header.site, footer, .share-row, .badges, .upload { display: none !important; }
+    .card { box-shadow: none; border-color: #ccc; background: white; color: black; }
+    a { color: black; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">
+      <div class="brand-mark">🍴</div>
+      <div>
+        <div class="brand-name">Menu<span>Audit</span></div>
+        <div class="by">by <a href="https://nsprd.com" target="_blank" rel="noopener">Inspired Design</a></div>
+      </div>
+    </div>
+    <a class="by" href="https://nsprd.com" target="_blank" rel="noopener">nsprd.com →</a>
+  </header>
+
+  <!-- START SCREEN -->
+  <section id="start" class="screen active">
+    <div class="hero">
+      <h1>Is your menu <span class="grad">leaving money on the table?</span></h1>
+      <p class="sub">A 60-second self-audit scoring your menu against 12 design and pricing-psychology principles used by the world's best-performing restaurants. Get a number, a diagnosis, and the 3 fastest fixes.</p>
+      <div class="badges">
+        <span class="badge">⏱ 60 seconds</span>
+        <span class="badge">🔒 No signup</span>
+        <span class="badge">📱 Mobile-friendly</span>
+        <span class="badge">🆓 Always free</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What you'll find out</h2>
+      <ul class="start-list">
+        <li>Your Menu Health Score (0–100) with a letter-grade diagnosis</li>
+        <li>Per-category scoring across hierarchy, pricing, readability, density, and brand</li>
+        <li>The top 3 fixes ranked by revenue impact</li>
+        <li>Optional: upload a menu photo to reference while answering</li>
+      </ul>
+
+      <div class="upload" id="uploadBox">
+        <span>📎</span>
+        <div>
+          <label for="menuFile">Upload a menu photo</label>
+          <span> (optional, never leaves your device)</span>
+        </div>
+        <input id="menuFile" type="file" accept="image/*" />
+      </div>
+      <img id="uploadPreview" class="upload-preview" alt="Menu preview" />
+
+      <div class="nav">
+        <div class="spacer"></div>
+        <button class="btn primary" id="startBtn">Start audit →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Why menus matter</h2>
+      <p class="lead">In restaurants, the menu is the single highest-leverage marketing asset you own. Customers spend 109 seconds with it on average. Small layout changes — repositioning anchor items, removing dollar signs, tightening item counts — routinely move check averages 5–15%. This audit codifies what menu engineers charge $2K–$5K to assess.</p>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="quiz" class="screen">
+    <div class="card">
+      <div class="progress-row">
+        <span id="progLabel">Question 1 of 12</span>
+        <span id="progCat"></span>
+      </div>
+      <div class="progress"><div id="progBar"></div></div>
+
+      <div style="margin-top:18px">
+        <div class="q-cat" id="qCat"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="q-help" id="qHelp"></div>
+        <div class="options" id="qOptions"></div>
+      </div>
+
+      <div class="nav">
+        <button class="btn ghost" id="backBtn">← Back</button>
+        <div class="spacer"></div>
+        <button class="btn" id="skipBtn">Skip</button>
+        <button class="btn primary" id="nextBtn" disabled>Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="screen">
+    <div class="card">
+      <div class="score-hero">
+        <div class="score-ring" id="ring" style="--pct:0; --ring: var(--accent2);">
+          <div>
+            <div class="num" id="scoreNum">0</div>
+            <div class="out">/ 100</div>
+          </div>
+        </div>
+        <div class="grade-block">
+          <div class="grade" id="gradeLabel">Menu Health Score</div>
+          <div class="diag" id="diagText">—</div>
+          <p class="copy" id="diagCopy">—</p>
+        </div>
+      </div>
+
+      <div class="cat-grid" id="catGrid"></div>
+
+      <div class="share-row">
+        <button class="chip" id="copyShare">📋 Copy share text</button>
+        <button class="chip" id="printBtn">🖨 Print summary</button>
+        <button class="chip" id="restartBtn">↻ Re-audit</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your top 3 fixes</h2>
+      <p class="lead">Ranked by revenue impact, based on how much each principle moves average check size in published menu-engineering research.</p>
+      <div class="fixes" id="fixes"></div>
+    </div>
+
+    <div class="cta-card">
+      <h3>Want a redesign that actually moves the needle?</h3>
+      <p>Inspired Design has been building restaurant menus, signage, and brand systems for 15+ years. We'll take your audit and turn it into a printed menu that hits every principle on this list — typically a $400–$2,500 project depending on scope.</p>
+      <div class="cta-row">
+        <a class="btn primary" id="quoteCta" href="mailto:hello@nsprd.com?subject=Menu%20redesign%20quote%20from%20MenuAudit">Get a redesign quote →</a>
+        <a class="btn" href="https://nsprd.com" target="_blank" rel="noopener">Visit nsprd.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built by <a href="https://nsprd.com" target="_blank" rel="noopener">Inspired Design</a> · Palm Springs, CA · <a href="mailto:hello@nsprd.com">hello@nsprd.com</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ----- Audit questions -----
+  // weight = revenue-impact weight within category
+  // options: each has a score 0..1, multiplied by the question's "max" for that scale
+  // category points are summed then normalized to 100; category scores are weighted into total.
+  const CATEGORIES = [
+    { id: "hierarchy",  name: "Hierarchy",          weight: 0.25, color: "#ff5a5a" },
+    { id: "pricing",    name: "Pricing Psychology", weight: 0.25, color: "#ffb347" },
+    { id: "readability",name: "Readability",        weight: 0.15, color: "#ffd76b" },
+    { id: "density",    name: "Item Density",       weight: 0.15, color: "#4ade80" },
+    { id: "brand",      name: "Brand Cohesion",     weight: 0.20, color: "#a78bfa" },
+  ];
+
+  const QUESTIONS = [
+    {
+      cat: "hierarchy",
+      q: "Does each menu section have a clear visual leader — a high-margin 'anchor' item that stands out?",
+      help: "Think: bigger type, a box, an illustration, or a color callout that makes one item per section impossible to miss.",
+      opts: [
+        { t: "Yes, every section has one", s: 1.0 },
+        { t: "Some sections do", s: 0.55 },
+        { t: "Not really", s: 0.2 },
+        { t: "No / not sure", s: 0.05 },
+      ],
+    },
+    {
+      cat: "hierarchy",
+      q: "Are items ordered by profitability, not just by traditional course order?",
+      help: "First and last positions in each section get the most attention. Top of section + 'Golden Triangle' (top-right of two-panel layouts) should hold your highest-margin items.",
+      opts: [
+        { t: "Yes, intentionally", s: 1.0 },
+        { t: "Mostly — top items are big sellers", s: 0.65 },
+        { t: "Alphabetical / by course only", s: 0.25 },
+        { t: "Random / not sure", s: 0.05 },
+      ],
+    },
+    {
+      cat: "hierarchy",
+      q: "Do you have at least one 'decoy' item — a premium-priced item designed to make your target items look like a deal?",
+      help: "Classic example: a $48 ribeye on a steakhouse menu makes the $32 sirloin feel reasonable. Decoys don't have to sell, they have to anchor.",
+      opts: [
+        { t: "Yes, deliberately placed", s: 1.0 },
+        { t: "Kind of — we have one expensive item", s: 0.55 },
+        { t: "No", s: 0.15 },
+      ],
+    },
+    {
+      cat: "pricing",
+      q: "Are prices written without dollar signs and without trailing '.00'?",
+      help: "'$12.00' triggers pain-of-paying reflexes. '12' reads as a quantity. This is one of the most consistently studied effects in menu research.",
+      opts: [
+        { t: "Yes — clean numbers, no '$', no '.00'", s: 1.0 },
+        { t: "We drop the '.00' but keep the '$'", s: 0.55 },
+        { t: "We keep the '$' and the '.00'", s: 0.15 },
+      ],
+    },
+    {
+      cat: "pricing",
+      q: "Are prices placed close to the item name, NOT lined up in a separate column with dotted leaders?",
+      help: "Right-aligned price columns make guests scan for cheap. Inline prices (or staggered placement) make guests scan for what sounds good.",
+      opts: [
+        { t: "Inline, right after the description", s: 1.0 },
+        { t: "Staggered — varies by section", s: 0.6 },
+        { t: "Right-aligned column with dotted leaders", s: 0.1 },
+      ],
+    },
+    {
+      cat: "pricing",
+      q: "Within each section, do you offer at least 3 price tiers (entry, target, premium)?",
+      help: "A spread gives guests permission to trade up. Without it, the cheapest item wins by default.",
+      opts: [
+        { t: "Yes, every section has a clear ladder", s: 1.0 },
+        { t: "Some sections do", s: 0.55 },
+        { t: "Most items cluster around one price", s: 0.2 },
+      ],
+    },
+    {
+      cat: "readability",
+      q: "At normal viewing distance and your venue's lighting, is the body copy easy to read for guests over 50?",
+      help: "Industry benchmark: 10pt minimum for body copy under normal light, 12pt+ for dim restaurants.",
+      opts: [
+        { t: "Yes — tested with older guests", s: 1.0 },
+        { t: "Probably fine — we haven't checked", s: 0.55 },
+        { t: "It's pretty small / decorative", s: 0.15 },
+      ],
+    },
+    {
+      cat: "readability",
+      q: "Can a first-time guest find what they want in under 30 seconds?",
+      help: "Sections should hold 7±2 items. Long lists cause decision paralysis and guests default to safe (cheaper) choices.",
+      opts: [
+        { t: "Yes — sections are tight and scannable", s: 1.0 },
+        { t: "Mostly", s: 0.6 },
+        { t: "It's a long menu, takes effort", s: 0.2 },
+      ],
+    },
+    {
+      cat: "density",
+      q: "Roughly how many total items are on the menu (across all sections)?",
+      help: "Under 30 = focused, easier to execute, higher margin per item. 30–60 = manageable. 60+ = decision paralysis, harder kitchen, lower per-item margin.",
+      opts: [
+        { t: "Under 30", s: 1.0 },
+        { t: "30–45", s: 0.75 },
+        { t: "45–60", s: 0.45 },
+        { t: "60+", s: 0.15 },
+      ],
+    },
+    {
+      cat: "density",
+      q: "Is there meaningful whitespace between sections and around anchor items?",
+      help: "Cramming the page signals 'cheap.' White space signals 'considered' — and lets the eye actually rest on anchor items.",
+      opts: [
+        { t: "Yes — the layout breathes", s: 1.0 },
+        { t: "Some sections breathe, others don't", s: 0.55 },
+        { t: "Pretty packed", s: 0.2 },
+      ],
+    },
+    {
+      cat: "brand",
+      q: "Does the menu look like a deliberate extension of your brand (signage, logo, social, website)?",
+      help: "Guests can usually tell within 3 seconds whether a menu was designed or just typed up. Brand cohesion drives perceived quality — and perceived quality drives price tolerance.",
+      opts: [
+        { t: "Yes — it's clearly part of the brand system", s: 1.0 },
+        { t: "Sort of — same colors, different feel", s: 0.55 },
+        { t: "Honestly, it looks unrelated", s: 0.15 },
+      ],
+    },
+    {
+      cat: "brand",
+      q: "Does the menu have a memorable visual signature — illustration, custom typography, or a distinctive layout move?",
+      help: "Something a guest could describe to a friend without using your name. This is what makes a menu Instagrammable and word-of-mouth ready.",
+      opts: [
+        { t: "Yes — it has a signature", s: 1.0 },
+        { t: "A little — we have one style choice", s: 0.5 },
+        { t: "No — it's standard restaurant template", s: 0.15 },
+      ],
+    },
+  ];
+
+  // ----- State -----
+  let answers = new Array(QUESTIONS.length).fill(null);
+  let idx = 0;
+
+  // ----- Elements -----
+  const $ = (sel) => document.querySelector(sel);
+  const screens = {
+    start: $("#start"), quiz: $("#quiz"), result: $("#result"),
+  };
+  function show(name) {
+    Object.entries(screens).forEach(([k, el]) => el.classList.toggle("active", k === name));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ----- Upload preview -----
+  const fileInput = $("#menuFile");
+  const preview = $("#uploadPreview");
+  fileInput.addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      preview.src = ev.target.result;
+      preview.classList.add("show");
+    };
+    reader.readAsDataURL(f);
+  });
+
+  // ----- Quiz rendering -----
+  function renderQ() {
+    const q = QUESTIONS[idx];
+    const cat = CATEGORIES.find((c) => c.id === q.cat);
+    $("#progLabel").textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+    $("#progCat").textContent = cat.name;
+    $("#progBar").style.width = `${((idx) / QUESTIONS.length) * 100}%`;
+    $("#qCat").textContent = cat.name;
+    $("#qText").textContent = q.q;
+    $("#qHelp").textContent = q.help;
+
+    const opts = $("#qOptions");
+    opts.innerHTML = "";
+    q.opts.forEach((o, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt" + (answers[idx] === i ? " selected" : "");
+      btn.innerHTML = `<span class="dot"></span><span>${o.t}</span>`;
+      btn.addEventListener("click", () => {
+        answers[idx] = i;
+        renderQ();
+      });
+      opts.appendChild(btn);
+    });
+
+    $("#nextBtn").disabled = answers[idx] === null;
+    $("#backBtn").disabled = idx === 0;
+    $("#nextBtn").textContent = idx === QUESTIONS.length - 1 ? "See my score →" : "Next →";
+  }
+
+  $("#nextBtn").addEventListener("click", () => {
+    if (answers[idx] === null) return;
+    if (idx === QUESTIONS.length - 1) {
+      computeAndShow();
+    } else {
+      idx++; renderQ();
+    }
+  });
+  $("#backBtn").addEventListener("click", () => {
+    if (idx > 0) { idx--; renderQ(); }
+  });
+  $("#skipBtn").addEventListener("click", () => {
+    // skip = neutral mid-score (0.5)
+    if (answers[idx] === null) answers[idx] = -1;
+    if (idx === QUESTIONS.length - 1) computeAndShow();
+    else { idx++; renderQ(); }
+  });
+
+  $("#startBtn").addEventListener("click", () => {
+    idx = 0; answers = new Array(QUESTIONS.length).fill(null);
+    show("quiz"); renderQ();
+  });
+
+  $("#restartBtn").addEventListener("click", () => {
+    idx = 0; answers = new Array(QUESTIONS.length).fill(null);
+    location.hash = "";
+    show("start");
+  });
+
+  // ----- Scoring -----
+  function compute() {
+    const catTotals = {};
+    const catCounts = {};
+    CATEGORIES.forEach((c) => { catTotals[c.id] = 0; catCounts[c.id] = 0; });
+
+    QUESTIONS.forEach((q, i) => {
+      let score;
+      if (answers[i] === -1 || answers[i] === null) {
+        score = 0.5; // skipped = neutral
+      } else {
+        score = q.opts[answers[i]].s;
+      }
+      catTotals[q.cat] += score;
+      catCounts[q.cat] += 1;
+    });
+
+    const catScores = {};
+    CATEGORIES.forEach((c) => {
+      const avg = catCounts[c.id] ? catTotals[c.id] / catCounts[c.id] : 0.5;
+      catScores[c.id] = Math.round(avg * 100);
+    });
+
+    // Weighted total
+    let total = 0;
+    CATEGORIES.forEach((c) => { total += catScores[c.id] * c.weight; });
+    total = Math.round(total);
+
+    return { total, catScores };
+  }
+
+  function diagnose(score) {
+    if (score >= 85) return { label: "🟢 A — Menu Engineer's Dream",
+      diag: "Menu Engineer's Dream",
+      copy: "Your menu is doing the heavy lifting it should. Maintain — and revisit twice a year as items rotate." };
+    if (score >= 70) return { label: "🟢 B — Solid Foundation",
+      diag: "Solid Foundation",
+      copy: "Strong fundamentals. A small targeted refresh on the weakest 1–2 categories could lift average check noticeably." };
+    if (score >= 55) return { label: "🟡 C — Leaking Money",
+      diag: "Leaking Money",
+      copy: "Your menu is working at half its potential. The fixes below are the fastest path to a measurable check-average bump." };
+    if (score >= 40) return { label: "🟠 D — Hidden Profit Killer",
+      diag: "Hidden Profit Killer",
+      copy: "Your menu is actively pushing guests toward your worst-margin items. A redesign typically pays for itself in 30–60 days." };
+    return { label: "🔴 F — Costing You Customers",
+      diag: "Costing You Customers",
+      copy: "This isn't just margin — guests are bouncing on the menu itself. Treat a redesign as urgent, not aesthetic." };
+  }
+
+  // Fix copy keyed by category — show the lowest 3 categories
+  const FIX_COPY = {
+    hierarchy: {
+      title: "Promote your high-margin anchors",
+      body: "Pick one item per section with the best margin. Make it visually impossible to miss — bigger type, a box, an illustration, or a 'chef's pick' tag. This alone routinely lifts that item's mix by 30–50%.",
+    },
+    pricing: {
+      title: "Re-format every price",
+      body: "Drop the dollar signs. Drop the '.00'. Move prices inline with descriptions, not in a right-aligned column with dotted leaders. This change costs nothing and is one of the highest-ROI tweaks in restaurant research.",
+    },
+    readability: {
+      title: "Cut the menu, then breathe",
+      body: "Aim for 7±2 items per section and 10pt+ body copy. Trim slow movers, group similar items, and add whitespace. A scannable menu reduces decision paralysis — guests order more confidently and tip better.",
+    },
+    density: {
+      title: "Shorten the menu",
+      body: "Restaurants with fewer items typically have higher margins, faster service, fresher ingredients, and better Yelp scores. If you're over 60 items, cut to 45. If you're at 45, target 30.",
+    },
+    brand: {
+      title: "Make the menu feel like the brand",
+      body: "Match it to your signage, social, and storefront. Add at least one distinctive visual signature — a custom illustration, a typography move, or a recurring layout element guests will remember and describe.",
+    },
+  };
+
+  function topFixes(catScores) {
+    return Object.entries(catScores)
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, 3)
+      .map(([id, score]) => ({ id, score, ...FIX_COPY[id] }));
+  }
+
+  function renderResult({ total, catScores }) {
+    // Ring
+    const ring = $("#ring");
+    const color = total >= 70 ? "var(--good)" : total >= 55 ? "var(--warn)" : "var(--bad)";
+    ring.style.setProperty("--ring", color);
+    // Animate
+    let cur = 0;
+    const target = total;
+    const step = () => {
+      cur += Math.max(1, Math.round((target - cur) / 8));
+      if (cur >= target) cur = target;
+      ring.style.setProperty("--pct", cur);
+      $("#scoreNum").textContent = cur;
+      if (cur < target) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+
+    const d = diagnose(total);
+    $("#gradeLabel").textContent = d.label;
+    $("#diagText").textContent = d.diag;
+    $("#diagCopy").textContent = d.copy;
+
+    // Categories
+    const grid = $("#catGrid");
+    grid.innerHTML = "";
+    CATEGORIES.forEach((c) => {
+      const s = catScores[c.id];
+      const row = document.createElement("div");
+      row.className = "cat";
+      row.innerHTML = `
+        <div class="cat-name">${c.name}</div>
+        <div class="cat-bar"><div style="width:${s}%; background: linear-gradient(90deg, ${c.color}, ${c.color}cc);"></div></div>
+        <div class="cat-num">${s}</div>
+      `;
+      grid.appendChild(row);
+    });
+
+    // Top fixes
+    const fixes = $("#fixes");
+    fixes.innerHTML = "";
+    topFixes(catScores).forEach((f, i) => {
+      const el = document.createElement("div");
+      el.className = "fix";
+      el.innerHTML = `
+        <div class="rank">${i + 1}</div>
+        <div>
+          <h4>${f.title}</h4>
+          <p>${f.body}</p>
+        </div>
+      `;
+      fixes.appendChild(el);
+    });
+
+    // Pre-fill mailto with full breakdown
+    const body = encodeURIComponent(
+      `Hi Inspired Design,\n\nI just took the MenuAudit and would like a quote.\n\nMy score: ${total}/100 — ${d.diag}\n\nBreakdown:\n` +
+      CATEGORIES.map((c) => `  • ${c.name}: ${catScores[c.id]}/100`).join("\n") +
+      `\n\nTop priorities to fix:\n` +
+      topFixes(catScores).map((f, i) => `  ${i + 1}. ${f.title}`).join("\n") +
+      `\n\nPlease send pricing for a redesign.\n\nThanks!`
+    );
+    $("#quoteCta").href = `mailto:hello@nsprd.com?subject=${encodeURIComponent("Menu redesign quote — " + d.diag + " (" + total + "/100)")}&body=${body}`;
+  }
+
+  function computeAndShow() {
+    const result = compute();
+    // Encode in URL hash so result is shareable
+    location.hash = btoa(JSON.stringify({ a: answers }));
+    renderResult(result);
+    show("result");
+  }
+
+  // Restore from hash
+  function tryRestore() {
+    if (!location.hash || location.hash.length < 4) return false;
+    try {
+      const data = JSON.parse(atob(location.hash.slice(1)));
+      if (Array.isArray(data.a) && data.a.length === QUESTIONS.length) {
+        answers = data.a;
+        renderResult(compute());
+        show("result");
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  // Share + print
+  $("#copyShare").addEventListener("click", async () => {
+    const r = compute();
+    const d = diagnose(r.total);
+    const text = `My restaurant menu scored ${r.total}/100 on MenuAudit — ${d.diag}. What does yours score? https://menuaudit.nsprd.com${location.hash || ""}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      const btn = $("#copyShare");
+      const old = btn.textContent;
+      btn.textContent = "✓ Copied!";
+      setTimeout(() => (btn.textContent = old), 1500);
+    } catch (e) {
+      prompt("Copy this:", text);
+    }
+  });
+  $("#printBtn").addEventListener("click", () => window.print());
+
+  // Init
+  if (!tryRestore()) show("start");
+})();
+</script>
+</body>
+</html>
